@@ -1,0 +1,52 @@
+<div class="page-wrapper">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle">SM</div>
+      <span>Student Management</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="form-card card">
+      <h1>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h1>
+      <p class="subtitle">{{ isEditMode ? 'Update the student details below' : 'Fill in the details to create a new student record' }}</p>
+
+      <div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <form (ngSubmit)="onSubmit()" #studentForm="ngForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" [(ngModel)]="formData.name" placeholder="e.g. Rahul Sharma" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" [(ngModel)]="formData.email" placeholder="e.g. rahul&#64;example.com" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="1" max="120" [(ngModel)]="formData.age" required />
+          </div>
+
+          <div class="form-group">
+            <label for="course">Course</label>
+            <input id="course" name="course" type="text" [(ngModel)]="formData.course" placeholder="e.g. Computer Science" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="onCancel()">Cancel</button>
+          <button type="submit" class="btn-primary" [disabled]="loading">
+            {{ loading ? 'Saving...' : (isEditMode ? 'Update Student' : 'Add Student') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Student Management System — Created by Shubham Jathar &copy; 2026
+  </footer>
+</div>

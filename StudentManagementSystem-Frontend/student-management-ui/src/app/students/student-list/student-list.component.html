@@ -1,0 +1,71 @@
+<div class="page-wrapper">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle">SM</div>
+      <span>Student Management</span>
+    </div>
+    <button class="btn-secondary" (click)="logout()">Logout</button>
+  </header>
+
+  <main class="content">
+    <div class="content-header">
+      <div>
+        <h1>Students</h1>
+        <p class="subtitle">{{ students.length }} student(s) total</p>
+      </div>
+      <button class="btn-primary" (click)="addStudent()">+ Add Student</button>
+    </div>
+
+    <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+    <div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <div class="card table-card">
+      <div *ngIf="loading" class="empty-state">Loading students...</div>
+
+      <div *ngIf="!loading && students.length === 0" class="empty-state">
+        No students yet. Click "Add Student" to create the first one.
+      </div>
+
+      <table *ngIf="!loading && students.length > 0">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Created</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students">
+            <td class="name-cell">{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.age }}</td>
+            <td><span class="course-badge">{{ student.course }}</span></td>
+            <td>{{ student.createdDate | date: 'mediumDate' }}</td>
+            <td class="actions-col">
+              <button class="icon-btn" (click)="editStudent(student.id)" title="Edit">Edit</button>
+              <button class="btn-danger" (click)="confirmDelete(student)" title="Delete">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" *ngIf="studentToDelete" (click)="cancelDelete()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <h3>Delete Student?</h3>
+      <p>Are you sure you want to delete <strong>{{ studentToDelete.name }}</strong>? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="cancelDelete()">Cancel</button>
+        <button class="btn-primary danger-solid" (click)="deleteConfirmed()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Student Management System — Created by Shubham Jathar &copy; 2026
+  </footer>
+</div>
